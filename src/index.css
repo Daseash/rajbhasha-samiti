@@ -1,0 +1,103 @@
+@import './styles/fonts.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #FAF7F0;
+    color: #1c1917;
+    font-size: 18px; /* High-legibility base scale for Devanagari */
+  }
+  
+  body {
+    background-color: #FAF7F0;
+    min-height: 100vh;
+    font-family: 'Noto Sans Devanagari', 'Mukta', -apple-system, BlinkMacSystemFont, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background-color: #801818;
+    color: #FAF7F0;
+  }
+
+  /* Smooth scroll margin so fixed floating navbar never covers headings */
+  section {
+    scroll-margin-top: 7rem;
+  }
+
+  /* Default form and button controls */
+  button, a, input, textarea, select {
+    font-family: 'Mukta', 'Noto Sans Devanagari', -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+}
+
+/* User font hierarchy:
+   - Font 1: Navbar and Main Headings (शीर्षक) -> Rozha One / Noto Serif Devanagari
+   - Font 2: Sub-headings (उप-शीर्षक) -> Mukta Bold 700
+   - Font 3: Inner text / Matter / Body paragraphs -> Mukta Regular 400
+*/
+.font-nav-heading, .font-heading-main {
+  font-family: 'Rozha One', 'Noto Serif Devanagari', serif;
+  line-height: 1.25;
+}
+
+.font-sub-heading, .font-heading-sub {
+  font-family: 'Mukta', 'Noto Sans Devanagari', sans-serif;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.font-matter-text, p, article p, li {
+  font-family: 'Noto Sans Devanagari', -apple-system, BlinkMacSystemFont, sans-serif;
+  line-height: 1.8;
+  letter-spacing: 0.01em;
+}
+
+/* Button & interactive badge centering - strictly normal line-height prevents vertical displacement */
+button, a.rounded-full, button.rounded-full, [role="button"] {
+  font-family: 'Mukta', 'Noto Sans Devanagari', -apple-system, BlinkMacSystemFont, sans-serif !important;
+  line-height: normal !important;
+}
+
+/* Latin elements like email, phone, web links, numerals remain clean and legible */
+.font-latin-clean {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif !important;
+}
+
+/* Editorial horizontal divider line - Strictly No Boxes */
+.editorial-divider {
+  border: 0;
+  border-top: 1.5px solid #E2DBD0;
+  margin-top: 4.5rem;
+  margin-bottom: 4.5rem;
+  width: 100%;
+}
+
+@media (min-width: 768px) {
+  .editorial-divider {
+    margin-top: 5.5rem;
+    margin-bottom: 5.5rem;
+  }
+}
+
+/* Custom animation for drawer */
+@keyframes fadeInScale {
+  from {
+    opacity: 0;
+    transform: scale(0.97) translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.animate-drawer {
+  animation: fadeInScale 0.38s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}

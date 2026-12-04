@@ -1,0 +1,35 @@
+{
+  "name": "rajbhasha-samiti",
+  "version": "1.0.0",
+  "description": "आईआईटी इंदौर - राजभाषा समिति आधिकारिक वेबसाइट",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "preview": "vite preview"
+  },
+  "keywords": [
+    "iit-indore",
+    "rajbhasha",
+    "hindi-cell"
+  ],
+  "author": "IIT Indore",
+  "license": "ISC",
+  "dependencies": {
+    "framer-motion": "^14.7.1",
+    "lucide-react": "^1.64.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-router-dom": "^7.18.5"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.1.2",
+    "autoprefixer": "^10.6.2",
+    "postcss": "^8.5.32",
+    "tailwindcss": "^3.4.19",
+    "typescript": "^7.0.2",
+    "vite": "^8.3.5"
+  }
+}
