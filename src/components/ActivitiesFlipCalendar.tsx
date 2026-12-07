@@ -218,10 +218,10 @@ function buildMonthSlots(yearNum: number, monthIndex: number): (number | null)[]
   const firstJsDay = new Date(yearNum, monthIndex, 1).getDay(); // 0=Sun..6=Sat
   const mondayOffset = (firstJsDay + 6) % 7; // 0=Mon..6=Sun
   const daysInMonth = new Date(yearNum, monthIndex + 1, 0).getDate();
-  const totalCells = Math.ceil((mondayOffset + daysInMonth) / 7) * 7;
 
+  // Fixed 42 slots (6 uniform rows) so every month leaf has the exact same book page height
   const cells: (number | null)[] = [];
-  for (let i = 0; i < totalCells; i++) {
+  for (let i = 0; i < 42; i++) {
     const dayNum = i - mondayOffset + 1;
     cells.push(dayNum >= 1 && dayNum <= daysInMonth ? dayNum : null);
   }
@@ -230,12 +230,14 @@ function buildMonthSlots(yearNum: number, monthIndex: number): (number | null)[]
 
 export const ActivitiesFlipCalendar: React.FC = () => {
   const [index, setIndex] = useState(0);
+  const [direction, setDirection] = useState<1 | -1>(1);
   const [paused, setPaused] = useState(false);
   const navigate = useNavigate();
 
   useEffect(() => {
     if (paused) return;
     const timer = setInterval(() => {
+      setDirection(1);
       setIndex((prev) => (prev + 1) % EVENT_MONTH_SHEETS.length);
     }, 5000);
     return () => clearInterval(timer);
@@ -246,16 +248,21 @@ export const ActivitiesFlipCalendar: React.FC = () => {
 
   const handleSelectYear = (year: number) => {
     const firstIdx = EVENT_MONTH_SHEETS.findIndex((m) => m.yearNum === year);
-    if (firstIdx !== -1) setIndex(firstIdx);
+    if (firstIdx !== -1 && firstIdx !== index) {
+      setDirection(firstIdx > index ? 1 : -1);
+      setIndex(firstIdx);
+    }
   };
 
   const handlePrev = (e: React.MouseEvent) => {
     e.stopPropagation();
+    setDirection(-1);
     setIndex((prev) => (prev - 1 + EVENT_MONTH_SHEETS.length) % EVENT_MONTH_SHEETS.length);
   };
 
   const handleNext = (e: React.MouseEvent) => {
     e.stopPropagation();
+    setDirection(1);
     setIndex((prev) => (prev + 1) % EVENT_MONTH_SHEETS.length);
   };
 
@@ -337,60 +344,58 @@ export const ActivitiesFlipCalendar: React.FC = () => {
             </div>
           </div>
 
-          {/* Flip-Book Animated Page Area (Slow Bottom-Right Corner Fold) */}
-          <div className="relative overflow-hidden bg-[#FFFDF9]" style={{ transformStyle: 'preserve-3d' }}>
-            {/* Subtle bottom-right page curl crease hint */}
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute bottom-0 right-0 z-10 w-5 h-5"
-              style={{
-                background:
-                  'linear-gradient(135deg, transparent 50%, rgba(214, 206, 193, 0.45) 50%, rgba(250, 247, 240, 0.9) 100%)',
-              }}
-            />
-            <AnimatePresence mode="wait" initial={false}>
+          {/* Vertical Book Page-Turn Area (Overlapping Top-Bound Flip) */}
+          <div
+            className="relative overflow-hidden bg-[#FFFDF9] h-[256px] sm:h-[188px]"
+            style={{ perspective: '1200px', transformStyle: 'preserve-3d' }}
+          >
+            <AnimatePresence initial={false} custom={direction} mode="sync">
               <motion.div
                 key={entry.key}
+                custom={direction}
                 style={{
-                  transformOrigin: '100% 100%',
-                  transformStyle: 'preserve-3d',
+                  transformOrigin: 'top center',
+                  backfaceVisibility: 'hidden',
                 }}
-                initial={{
-                  rotateX: -22,
-                  rotateY: 26,
-                  rotateZ: 3.5,
-                  x: 24,
-                  y: 26,
-                  scale: 0.92,
-                  opacity: 0,
-                }}
-                animate={{
-                  rotateX: 0,
-                  rotateY: 0,
-                  rotateZ: 0,
-                  x: 0,
-                  y: 0,
-                  scale: 1,
-                  opacity: 1,
-                  transition: {
-                    duration: 0.9,
-                    ease: [0.22, 1, 0.36, 1],
+                variants={{
+                  enter: (dir: 1 | -1) =>
+                    dir === 1
+                      ? { rotateX: 0, opacity: 0, zIndex: 1 }
+                      : { rotateX: 88, opacity: 0.4, zIndex: 20 },
+                  center: {
+                    rotateX: 0,
+                    opacity: 1,
+                    zIndex: 10,
+                    transition: {
+                      duration: 0.72,
+                      ease: [0.32, 0.72, 0, 1],
+                    },
                   },
+                  exit: (dir: 1 | -1) =>
+                    dir === 1
+                      ? {
+                          rotateX: 92,
+                          opacity: 0,
+                          zIndex: 20,
+                          transition: {
+                            duration: 0.72,
+                            ease: [0.32, 0.72, 0, 1],
+                          },
+                        }
+                      : {
+                          rotateX: -12,
+                          opacity: 0,
+                          zIndex: 1,
+                          transition: {
+                            duration: 0.55,
+                            ease: [0.32, 0.72, 0, 1],
+                          },
+                        },
                 }}
-                exit={{
-                  rotateX: 28,
-                  rotateY: -28,
-                  rotateZ: -4,
-                  x: 22,
-                  y: 24,
-                  scale: 0.92,
-                  opacity: 0,
-                  transition: {
-                    duration: 0.65,
-                    ease: [0.4, 0, 0.2, 1],
-                  },
-                }}
-                className="p-2.5 sm:p-3 flex flex-col sm:flex-row items-stretch gap-2.5 sm:gap-3"
+                initial="enter"
+                animate="center"
+                exit="exit"
+                className="absolute inset-0 bg-[#FFFDF9] p-2.5 sm:p-3 flex flex-col sm:flex-row items-stretch gap-2.5 sm:gap-3"
               >
                 {/* Left Side: Blank-Day Calendar Grid with Event Date Span Highlighted in English */}
                 <div
