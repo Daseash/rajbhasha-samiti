@@ -1,34 +1,50 @@
 import React, { useRef, useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { homeSlides, instituteInfo, samitiAboutInfo } from '../data/content';
+import { instituteInfo, samitiAboutInfo } from '../data/content';
 import { TextReveal } from '../components/TextReveal';
 import { ActivitiesFlipCalendar } from '../components/ActivitiesFlipCalendar';
 
-const HIGHLIGHT_PHRASES = [
-  'राजभाषा हिंदी के प्रभावी कार्यान्वयन',
-  'हिंदी पखवाड़ा एवं हिंदी माह',
-  'सहज, सरल एवं प्रभावी',
-  'वर्ष 2009',
-  'उत्कृष्टता प्राप्त करना',
-  'शिक्षण, अनुसंधान और नवाचार',
-  'तीन प्रमुख स्तंभ',
-  'बहुविषयक अनुसंधान और शिक्षा',
-  'अत्याधुनिक प्रयोगशालाएँ',
-];
-
-function renderWithHighlights(text: string): React.ReactNode {
-  const escaped = HIGHLIGHT_PHRASES.map((p) => p.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
-  const pattern = new RegExp(`(${escaped.join('|')})`, 'g');
-  return text.split(pattern).map((part, idx) =>
-    HIGHLIGHT_PHRASES.includes(part) ? (
-      <strong key={idx} className="text-[#801818] font-bold">
-        {part}
-      </strong>
-    ) : (
-      part
-    )
-  );
+interface HomeSlide {
+  src: string;
+  alt: string;
+  caption: string;
+  objectPosition: string;
+  isPortrait?: boolean;
 }
+
+const HOME_SLIDES: HomeSlide[] = [
+  {
+    src: '/photos/home%20page%20photos/WhatsApp%20Image%202026-11-02%20at%203.51.32%20PM.jpeg',
+    alt: 'हिंदी माह–2026 समापन एवं पुरस्कार वितरण समारोह — विजेता एवं अतिथिगण',
+    caption: 'हिंदी माह–2026 : समापन एवं पुरस्कार वितरण समारोह — विजेता एवं अतिथिगण',
+    objectPosition: '50% 35%',
+  },
+  {
+    src: '/photos/home%20page%20photos/WhatsApp%20Image%202026-11-02%20at%203.51.33%20PM%20(1).jpeg',
+    alt: 'हिंदी माह–2026 में वि.प्र.म. पत्रिका का विमोचन',
+    caption: 'हिंदी माह–2026 : संस्थान की पत्रिका ‘वि.प्र.म.’ का विमोचन',
+    objectPosition: '50% 25%',
+  },
+  {
+    src: '/photos/home%20page%20photos/WhatsApp%20Image%202026-11-02%20at%203.51.33%20PM.jpeg',
+    alt: 'हिंदी माह–2026 में राजभाषा प्रकाशन का विमोचन',
+    caption: 'हिंदी माह–2026 : संस्थान के राजभाषा प्रकाशन का विमोचन',
+    objectPosition: '50% 25%',
+  },
+  {
+    src: '/photos/home%20page%20photos/WhatsApp%20Image%202026-11-02%20at%203.51.37%20PM.jpeg',
+    alt: 'हिंदी माह–2026 में राजभाषा समाचार-पत्रिका का विमोचन',
+    caption: 'हिंदी माह–2026 : राजभाषा समाचार-पत्रिका का विमोचन',
+    objectPosition: '50% 25%',
+  },
+  {
+    src: '/photos/home%20page%20photos/WhatsApp%20Image%202026-11-02%20at%203.51.32%20PM%20(1).jpeg',
+    alt: 'मुख्य अतिथि प्रो. सुहास जोशी (निदेशक, भा.प्रौ.सं. इंदौर) का उद्बोधन',
+    caption: 'हिंदी माह–2026 : मुख्य अतिथि प्रो. सुहास जोशी (निदेशक) का उद्बोधन',
+    objectPosition: '50% 20%',
+    isPortrait: true,
+  },
+];
 
 const DEVANAGARI_DIGITS = ['०', '१', '२', '३', '४', '५', '६', '७', '८', '९'] as const;
 const toDevanagari = (n: number) =>
@@ -128,7 +144,7 @@ export const HomeRoute: React.FC = () => {
 
   // Preload all slideshow images so slow crossfade never flashes blank
   useEffect(() => {
-    homeSlides.forEach((slide) => {
+    HOME_SLIDES.forEach((slide) => {
       const img = new Image();
       img.src = slide.src;
     });
@@ -136,14 +152,13 @@ export const HomeRoute: React.FC = () => {
 
   // Slow automatic slide progression (6 seconds per view)
   useEffect(() => {
-    if (homeSlides.length <= 1) return;
     const timer = setInterval(() => {
-      setActiveSlide((prev) => (prev + 1) % homeSlides.length);
+      setActiveSlide((prev) => (prev + 1) % HOME_SLIDES.length);
     }, 6000);
     return () => clearInterval(timer);
   }, []);
 
-  const currentSlide = homeSlides[activeSlide] ?? homeSlides[0];
+  const currentSlide = HOME_SLIDES[activeSlide];
 
   return (
     <div className="max-w-7xl mx-auto px-6 sm:px-10 lg:px-12">
@@ -195,9 +210,15 @@ export const HomeRoute: React.FC = () => {
             </div>
 
             <div className="space-y-2.5 font-matter-text text-stone-900 text-[14.5px] sm:text-[15.5px] leading-[1.65] text-left">
-              {samitiAboutInfo.paragraphs.map((paragraph, idx) => (
-                <p key={idx}>{renderWithHighlights(paragraph)}</p>
-              ))}
+              <p>
+                भारतीय प्रौद्योगिकी संस्थान इंदौर में <strong className="text-[#801818] font-bold">राजभाषा हिंदी के प्रभावी कार्यान्वयन</strong>, प्रचार-प्रसार एवं कार्यालयीन कार्यों में हिंदी के अधिकाधिक प्रयोग को प्रोत्साहित करने के उद्देश्य से राजभाषा समिति का गठन किया गया है। समिति भारत सरकार की राजभाषा नीति एवं संबंधित दिशा-निर्देशों के अनुपालन को सुनिश्चित करने के साथ-साथ संस्थान में हिंदी के प्रयोग को बढ़ावा देने हेतु विभिन्न गतिविधियों का आयोजन करती है।
+              </p>
+              <p>
+                समिति द्वारा <strong className="text-[#801818] font-bold">हिंदी पखवाड़ा एवं हिंदी माह</strong> का आयोजन, हिंदी कार्यशालाएँ, प्रशिक्षण कार्यक्रम, प्रतियोगिताएँ तथा अन्य राजभाषा संबंधी गतिविधियाँ संचालित की जाती हैं। इसके अतिरिक्त, संस्थान के अधिकारियों एवं कर्मचारियों को कार्यालयीन टिप्पणियाँ, पत्राचार एवं अन्य प्रशासनिक कार्य हिंदी अथवा द्विभाषी रूप में करने के लिए प्रोत्साहित किया जाता है।
+              </p>
+              <p>
+                समिति का उद्देश्य संस्थान में राजभाषा हिंदी के प्रयोग को <strong className="text-[#801818] font-bold">सहज, सरल एवं प्रभावी</strong> बनाते हुए राजभाषा नीति के कार्यान्वयन को सुदृढ़ करना तथा हिंदी के माध्यम से प्रशासनिक कार्यों में सहभागिता बढ़ाना है।
+              </p>
             </div>
 
             <DraggableStickyNote
@@ -222,83 +243,79 @@ export const HomeRoute: React.FC = () => {
           {/* Right Column: Extra-Large Photo Showcase with Layered Shadows */}
           <div className="lg:col-span-8 w-full lg:sticky lg:top-24 pt-1">
             <div className="relative w-full aspect-[4/3] lg:aspect-auto lg:h-[600px] xl:h-[640px] rounded-2xl overflow-hidden bg-stone-950 select-none shadow-[0_24px_55px_-12px_rgba(28,25,23,0.42),0_10px_24px_-8px_rgba(128,24,24,0.18)] ring-1 ring-stone-900/10">
-              {currentSlide && (
-                <AnimatePresence mode="sync">
-                  <motion.div
-                    key={currentSlide.src}
-                    initial={{ opacity: 0, scale: 1.03 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    exit={{ opacity: 0, scale: 1.01 }}
-                    transition={{ duration: 2.2, ease: [0.22, 1, 0.36, 1] }}
-                    className="absolute inset-0 w-full h-full"
-                  >
-                    {currentSlide.isPortrait ? (
-                      <>
-                        <img
-                          src={currentSlide.src}
-                          alt=""
-                          aria-hidden="true"
-                          className="absolute inset-0 w-full h-full object-cover blur-2xl scale-110 opacity-40"
-                        />
-                        <img
-                          src={currentSlide.src}
-                          alt={currentSlide.alt}
-                          className="relative z-0 w-full h-full object-contain"
-                        />
-                      </>
-                    ) : (
+              <AnimatePresence mode="sync">
+                <motion.div
+                  key={currentSlide.src}
+                  initial={{ opacity: 0, scale: 1.03 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={{ opacity: 0, scale: 1.01 }}
+                  transition={{ duration: 2.2, ease: [0.22, 1, 0.36, 1] }}
+                  className="absolute inset-0 w-full h-full"
+                >
+                  {currentSlide.isPortrait ? (
+                    <>
+                      <img
+                        src={currentSlide.src}
+                        alt=""
+                        aria-hidden="true"
+                        className="absolute inset-0 w-full h-full object-cover blur-2xl scale-110 opacity-40"
+                      />
                       <img
                         src={currentSlide.src}
                         alt={currentSlide.alt}
-                        style={{ objectPosition: currentSlide.objectPosition }}
-                        className="w-full h-full object-cover"
+                        className="relative z-0 w-full h-full object-contain"
                       />
-                    )}
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/10 to-transparent pointer-events-none" />
-                  </motion.div>
-                </AnimatePresence>
-              )}
+                    </>
+                  ) : (
+                    <img
+                      src={currentSlide.src}
+                      alt={currentSlide.alt}
+                      style={{ objectPosition: currentSlide.objectPosition }}
+                      className="w-full h-full object-cover"
+                    />
+                  )}
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/10 to-transparent pointer-events-none" />
+                </motion.div>
+              </AnimatePresence>
 
               {/* Bottom Caption & Minimal Slide Indicator */}
-              {currentSlide && (
-                <div className="absolute inset-x-0 bottom-0 z-10 px-5 pb-4 pt-8 flex flex-col sm:flex-row sm:items-end justify-between gap-2.5">
-                  <AnimatePresence mode="wait">
-                    <motion.p
-                      key={currentSlide.caption}
-                      initial={{ opacity: 0, y: 4 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      exit={{ opacity: 0, y: -4 }}
-                      transition={{ duration: 1.1, ease: [0.22, 1, 0.36, 1] }}
-                      className="font-matter-text text-xs sm:text-sm text-white/95 font-medium leading-snug drop-shadow-sm"
-                    >
-                      {currentSlide.caption}
-                    </motion.p>
-                  </AnimatePresence>
+              <div className="absolute inset-x-0 bottom-0 z-10 px-5 pb-4 pt-8 flex flex-col sm:flex-row sm:items-end justify-between gap-2.5">
+                <AnimatePresence mode="wait">
+                  <motion.p
+                    key={currentSlide.caption}
+                    initial={{ opacity: 0, y: 4 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -4 }}
+                    transition={{ duration: 1.1, ease: [0.22, 1, 0.36, 1] }}
+                    className="font-matter-text text-xs sm:text-sm text-white/95 font-medium leading-snug drop-shadow-sm"
+                  >
+                    {currentSlide.caption}
+                  </motion.p>
+                </AnimatePresence>
 
-                  <div className="flex items-center gap-3 shrink-0">
-                    <span className="font-matter-text text-xs font-bold text-white/85 tracking-wider">
-                      {toDevanagari(activeSlide + 1)} / {toDevanagari(homeSlides.length)}
-                    </span>
-                    <div className="flex items-center gap-1.5" role="tablist" aria-label="चित्र चयन">
-                      {homeSlides.map((slide, idx) => (
-                        <button
-                          key={`${slide.src}-${idx}`}
-                          type="button"
-                          role="tab"
-                          aria-selected={idx === activeSlide}
-                          aria-label={`चित्र ${idx + 1}`}
-                          onClick={() => setActiveSlide(idx)}
-                          className={`h-1 rounded-full transition-all duration-700 cursor-pointer ${
-                            idx === activeSlide
-                              ? 'w-6 bg-white'
-                              : 'w-2.5 bg-white/40 hover:bg-white/70'
-                          }`}
-                        />
-                      ))}
-                    </div>
+                <div className="flex items-center gap-3 shrink-0">
+                  <span className="font-matter-text text-xs font-bold text-white/85 tracking-wider">
+                    {toDevanagari(activeSlide + 1)} / {toDevanagari(HOME_SLIDES.length)}
+                  </span>
+                  <div className="flex items-center gap-1.5" role="tablist" aria-label="चित्र चयन">
+                    {HOME_SLIDES.map((slide, idx) => (
+                      <button
+                        key={slide.src}
+                        type="button"
+                        role="tab"
+                        aria-selected={idx === activeSlide}
+                        aria-label={`चित्र ${idx + 1}`}
+                        onClick={() => setActiveSlide(idx)}
+                        className={`h-1 rounded-full transition-all duration-700 cursor-pointer ${
+                          idx === activeSlide
+                            ? 'w-6 bg-white'
+                            : 'w-2.5 bg-white/40 hover:bg-white/70'
+                        }`}
+                      />
+                    ))}
                   </div>
                 </div>
-              )}
+              </div>
             </div>
           </div>
         </div>
@@ -335,15 +352,13 @@ export const HomeRoute: React.FC = () => {
           
           {/* Exact Text with Key Highlights in IIT Red */}
           <div className="lg:col-span-7 space-y-6 text-left">
-            {instituteInfo.paragraphs.map((paragraph, idx) => (
-              <p
-                key={idx}
-                id={idx === 0 ? 'establishment' : idx === 1 ? 'vision' : undefined}
-                className="scroll-mt-24 font-matter-text text-stone-900 text-base sm:text-lg lg:text-[18.5px] leading-[1.78] text-left"
-              >
-                {renderWithHighlights(paragraph)}
-              </p>
-            ))}
+            <p id="establishment" className="scroll-mt-24 font-matter-text text-stone-900 text-base sm:text-lg lg:text-[18.5px] leading-[1.78] text-left">
+              भारतीय प्रौद्योगिकी संस्थान इंदौर की स्थापना <strong className="text-[#801818] font-bold">वर्ष 2009</strong> में भारत सरकार द्वारा प्रौद्योगिकी, अनुसंधान और नवाचार को प्रोत्साहित करने के उद्देश्य से की गई थी। संस्थान का उद्देश्य वैज्ञानिक एवं तकनीकी शिक्षा में <strong className="text-[#801818] font-bold">उत्कृष्टता प्राप्त करना</strong> और भारत के सामाजिक एवं आर्थिक विकास में योगदान देना है। <strong className="text-[#801818] font-bold">शिक्षण, अनुसंधान और नवाचार</strong> भा.प्रौ.सं. इंदौर के <strong className="text-[#801818] font-bold">तीन प्रमुख स्तंभ</strong> हैं, जो इसे एक अग्रणी प्रौद्योगिकी संस्थान के रूप में स्थापित करते हैं।
+            </p>
+
+            <p id="vision" className="scroll-mt-24 font-matter-text text-stone-900 text-base sm:text-lg lg:text-[18.5px] leading-[1.78] text-left">
+              संस्थान <strong className="text-[#801818] font-bold">बहुविषयक अनुसंधान और शिक्षा</strong> पर विशेष बल देता है। यहाँ <strong className="text-[#801818] font-bold">अत्याधुनिक प्रयोगशालाएँ</strong>, अनुसंधान केंद्र और नवीनतम तकनीकों से सुसज्जित शैक्षणिक पाठ्यक्रम उपलब्ध है। भा.प्रौ.सं. इंदौर में शैक्षणिक कार्यक्रम विभिन्न विभागों व स्कूलों के माध्यम से संचालित किए जाते हैं, जबकि अनुसंधान कार्य विभिन्न केंद्रों और प्रयोगशालाओं के माध्यम से किया जाता है।
+            </p>
 
             {/* Key Academic Pillars */}
             <div id="pillars" className="scroll-mt-24 pt-6 grid grid-cols-3 gap-4 sm:gap-6 border-t-2 border-[#E2DBD0]">
