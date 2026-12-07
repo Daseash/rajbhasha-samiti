@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useNavigate } from 'react-router-dom';
 import { ChevronUp, ChevronDown, ArrowUpRight } from 'lucide-react';
+import { yearlyActivities } from '../data/content';
 
 interface CalendarSubEvent {
   id: string;
@@ -24,7 +25,7 @@ const range = (start: number, end: number): number[] =>
   Array.from({ length: end - start + 1 }, (_, i) => start + i);
 
 // Year-wise unique months that actually have events (2026 -> 2025 -> 2024 -> 2023)
-const EVENT_MONTH_SHEETS: CalendarMonthEntry[] = [
+const BASE_EVENT_MONTH_SHEETS: CalendarMonthEntry[] = [
   // === 2026 ===
   {
     key: '2026-01',
@@ -212,7 +213,97 @@ const EVENT_MONTH_SHEETS: CalendarMonthEntry[] = [
   },
 ];
 
-const YEARS = [2026, 2025, 2024, 2023] as const;
+const ENGLISH_MONTHS = [
+  'January', 'February', 'March', 'April', 'May', 'June',
+  'July', 'August', 'September', 'October', 'November', 'December',
+] as const;
+
+const HINDI_MONTH_PATTERNS: Array<{ monthIndex: number; patterns: string[] }> = [
+  { monthIndex: 0, patterns: ['जनवरी', 'jan'] },
+  { monthIndex: 1, patterns: ['फरवरी', 'फ़रवरी', 'feb'] },
+  { monthIndex: 2, patterns: ['मार्च', 'mar'] },
+  { monthIndex: 3, patterns: ['अप्रैल', 'apr'] },
+  { monthIndex: 4, patterns: ['मई', 'may'] },
+  { monthIndex: 5, patterns: ['जून', 'jun'] },
+  { monthIndex: 6, patterns: ['जुलाई', 'jul'] },
+  { monthIndex: 7, patterns: ['अगस्त', 'aug'] },
+  { monthIndex: 8, patterns: ['सितंबर', 'सितम्बर', 'sep'] },
+  { monthIndex: 9, patterns: ['अक्टूबर', 'अक्तूबर', 'oct'] },
+  { monthIndex: 10, patterns: ['नवंबर', 'नवम्बर', 'nov'] },
+  { monthIndex: 11, patterns: ['दिसंबर', 'दिसम्बर', 'dec'] },
+];
+
+const toAsciiDigits = (s: string) =>
+  s.replace(/[०-९]/g, (ch) => String('०१२३४५६७८९'.indexOf(ch)));
+
+function parseMonthAndDays(dateStr: string): { monthIndex: number; days: number[] } {
+  const normalized = toAsciiDigits(dateStr).toLowerCase();
+  let monthIndex = 8; // Default to September (Hindi Diwas / Pakhwada month)
+  for (const entry of HINDI_MONTH_PATTERNS) {
+    if (entry.patterns.some((p) => normalized.includes(p))) {
+      monthIndex = entry.monthIndex;
+    }
+  }
+  const rangeMatch = normalized.match(/(\d{1,2})\s*[–—-]\s*(\d{1,2})/);
+  if (rangeMatch) {
+    const start = Math.max(1, Math.min(31, Number(rangeMatch[1])));
+    const end = Math.max(start, Math.min(31, Number(rangeMatch[2])));
+    return { monthIndex, days: range(start, end) };
+  }
+  const singleMatch = normalized.match(/\b(\d{1,2})\b/);
+  if (singleMatch) {
+    const d = Number(singleMatch[1]);
+    if (d >= 1 && d <= 31) return { monthIndex, days: [d] };
+  }
+  return { monthIndex, days: [] };
+}
+
+function buildEventMonthSheets(): CalendarMonthEntry[] {
+  const sheets: CalendarMonthEntry[] = BASE_EVENT_MONTH_SHEETS.map((s) => ({
+    ...s,
+    highlightDays: [...s.highlightDays],
+    events: [...s.events],
+  }));
+  const knownEventIds = new Set(sheets.flatMap((s) => s.events.map((e) => e.id)));
+
+  for (const group of yearlyActivities) {
+    const yearNum = Number(toAsciiDigits(group.year));
+    if (!Number.isFinite(yearNum) || yearNum < 2000) continue;
+
+    for (const ev of group.events) {
+      if (knownEventIds.has(ev.id)) continue;
+      const { monthIndex, days } = parseMonthAndDays(ev.date || '');
+      const key = `${yearNum}-${String(monthIndex + 1).padStart(2, '0')}`;
+      let sheet = sheets.find((s) => s.key === key);
+      if (!sheet) {
+        sheet = {
+          key,
+          yearNum,
+          monthIndex,
+          monthYearEnglish: `${ENGLISH_MONTHS[monthIndex]} ${yearNum}`,
+          highlightDays: [],
+          events: [],
+        };
+        sheets.push(sheet);
+      }
+      for (const d of days) {
+        if (!sheet.highlightDays.includes(d)) sheet.highlightDays.push(d);
+      }
+      sheet.events.push({
+        id: ev.id,
+        title: ev.title,
+        dateEnglish: ev.date,
+      });
+    }
+  }
+
+  return sheets.sort((a, b) =>
+    a.yearNum !== b.yearNum ? b.yearNum - a.yearNum : a.monthIndex - b.monthIndex
+  );
+}
+
+const EVENT_MONTH_SHEETS = buildEventMonthSheets();
+const YEARS = Array.from(new Set(EVENT_MONTH_SHEETS.map((s) => s.yearNum))).sort((a, b) => b - a);
 
 function buildMonthSlots(yearNum: number, monthIndex: number): (number | null)[] {
   const firstJsDay = new Date(yearNum, monthIndex, 1).getDay(); // 0=Sun..6=Sat
