@@ -79,6 +79,18 @@ export const CommitteeRoute: React.FC = () => {
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 max-w-sm sm:max-w-none">
             <CommitteeMemberCard member={convenerMember} />
           </div>
+
+          {/* पूर्व संयोजक — neatly below present convener */}
+          <div className="mt-6 pt-4 border-t border-[#E2DBD0]/80">
+            <span className="text-xs uppercase tracking-wider text-[#801818] font-bold block mb-2.5">
+              पूर्व संयोजक
+            </span>
+            <ul className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-x-8 gap-y-2 font-matter-text text-base sm:text-lg text-stone-700">
+              {formerConveners.map((item, idx) => (
+                <li key={idx}>{item.name}</li>
+              ))}
+            </ul>
+          </div>
         </div>
 
         {/* 3. समिति सदस्य (Committee Members) */}
@@ -95,6 +107,18 @@ export const CommitteeRoute: React.FC = () => {
             {activeMembers.map((member, idx) => (
               <CommitteeMemberCard key={idx} member={member} priority={idx === 0} />
             ))}
+          </div>
+
+          {/* पूर्व सदस्य — neatly below present members */}
+          <div id="former" className="scroll-mt-24 mt-6 pt-4 border-t border-[#E2DBD0]/80">
+            <span className="text-xs uppercase tracking-wider text-[#801818] font-bold block mb-2.5">
+              पूर्व सदस्य
+            </span>
+            <ul className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-x-8 gap-y-2 font-matter-text text-base sm:text-lg text-stone-700">
+              {formerMembers.map((name, idx) => (
+                <li key={idx}>{name}</li>
+              ))}
+            </ul>
           </div>
         </div>
 
@@ -113,64 +137,17 @@ export const CommitteeRoute: React.FC = () => {
               <CommitteeMemberCard key={idx} member={member} />
             ))}
           </div>
-        </div>
 
-        {/* 5. पूर्व पदाधिकारी एवं पूर्व सदस्य (Former Members & Officers) */}
-        <div id="former" className="scroll-mt-24 pt-6">
-          <div className="mb-8 pb-3 border-b-2 border-[#E2DBD0]">
-            <span className="text-xs uppercase tracking-wider text-stone-500 font-bold block">
-              ऐतिहासिक योगदान
+          {/* पूर्व राजभाषा अधिकारी — neatly below present officers */}
+          <div className="mt-6 pt-4 border-t border-[#E2DBD0]/80">
+            <span className="text-xs uppercase tracking-wider text-[#801818] font-bold block mb-2.5">
+              पूर्व राजभाषा अधिकारी
             </span>
-            <h2 className="font-heading-sub text-2xl sm:text-3xl md:text-4xl font-bold text-[#1c1917]">
-              पूर्व पदाधिकारी एवं पूर्व सदस्य
-            </h2>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 sm:gap-10">
-            {/* पूर्व राजभाषा अधिकारी */}
-            <div>
-              <h3 className="font-heading-sub text-xl sm:text-2xl font-bold text-[#801818] pb-2 border-b border-[#E2DBD0] mb-4">
-                पूर्व राजभाषा अधिकारी
-              </h3>
-              <ul className="space-y-3 font-matter-text text-lg sm:text-xl text-stone-800">
-                {formerOfficers.map((item, idx) => (
-                  <li key={idx} className="flex items-start gap-2.5">
-                    <span className="text-[#801818] font-bold">›</span>
-                    <span>{item.name}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            {/* पूर्व संयोजक */}
-            <div>
-              <h3 className="font-heading-sub text-xl sm:text-2xl font-bold text-[#801818] pb-2 border-b border-[#E2DBD0] mb-4">
-                पूर्व संयोजक
-              </h3>
-              <ul className="space-y-3 font-matter-text text-lg sm:text-xl text-stone-800">
-                {formerConveners.map((item, idx) => (
-                  <li key={idx} className="flex items-start gap-2.5">
-                    <span className="text-[#801818] font-bold">›</span>
-                    <span>{item.name}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            {/* पूर्व सदस्य */}
-            <div>
-              <h3 className="font-heading-sub text-xl sm:text-2xl font-bold text-[#801818] pb-2 border-b border-[#E2DBD0] mb-4">
-                पूर्व सदस्य
-              </h3>
-              <ul className="space-y-2.5 font-matter-text text-lg sm:text-xl text-stone-800">
-                {formerMembers.map((name, idx) => (
-                  <li key={idx} className="flex items-start gap-2.5">
-                    <span className="text-stone-400 font-bold">›</span>
-                    <span>{name}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
+            <ul className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-x-8 gap-y-2 font-matter-text text-base sm:text-lg text-stone-700">
+              {formerOfficers.map((item, idx) => (
+                <li key={idx}>{item.name}</li>
+              ))}
+            </ul>
           </div>
         </div>
 
