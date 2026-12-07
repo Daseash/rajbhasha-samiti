@@ -7,142 +7,151 @@ import { yearlyActivities } from '../data/content';
 interface CalendarEventEntry {
   id: string;
   title: string;
-  dateLabel: string;
+  dateEnglish: string;
   yearNum: number;
   monthIndex: number; // 0-11
-  monthYearHindi: string;
-  highlightDays: number[]; // exact active day numbers to render on the blank calendar grid
-  rangeStart?: number;
-  rangeEnd?: number;
+  monthYearEnglish: string;
+  spanStart?: number;
+  spanEnd?: number;
 }
-
-const DEVANAGARI_DIGITS = ['०', '१', '२', '३', '४', '५', '६', '७', '८', '९'] as const;
-const toDevanagari = (n: number, pad = 1): string =>
-  String(n)
-    .padStart(pad, '0')
-    .split('')
-    .map((c) => DEVANAGARI_DIGITS[Number(c)] ?? c)
-    .join('');
 
 const WEEKDAYS_HI = ['सोम', 'मंगल', 'बुध', 'गुरु', 'शुक्र', 'शनि', 'रवि'] as const;
 
 const EVENT_CALENDAR_META: Record<
   string,
-  Omit<CalendarEventEntry, 'id' | 'title' | 'dateLabel'>
+  Omit<CalendarEventEntry, 'id' | 'title'>
 > = {
   'event-2026-2': {
+    dateEnglish: '17 Sep – 19 Oct 2026',
     yearNum: 2026,
     monthIndex: 9,
-    monthYearHindi: 'सितंबर – अक्टूबर २०२६',
-    highlightDays: [19],
+    monthYearEnglish: 'October 2026 (17 Sep – 19 Oct)',
+    spanStart: 1,
+    spanEnd: 19,
   },
   'event-2026-1': {
+    dateEnglish: '5–6 January 2026',
     yearNum: 2026,
     monthIndex: 0,
-    monthYearHindi: 'जनवरी २०२६',
-    highlightDays: [5, 6],
+    monthYearEnglish: 'January 2026',
+    spanStart: 5,
+    spanEnd: 6,
   },
   'event-2025-8': {
+    dateEnglish: '6 October 2025',
     yearNum: 2025,
     monthIndex: 9,
-    monthYearHindi: 'अक्टूबर २०२५',
-    highlightDays: [6],
+    monthYearEnglish: 'October 2025',
+    spanStart: 6,
+    spanEnd: 6,
   },
   'event-2025-7': {
+    dateEnglish: '16–29 September 2025',
     yearNum: 2025,
     monthIndex: 8,
-    monthYearHindi: 'सितंबर २०२५',
-    highlightDays: [16, 29],
-    rangeStart: 16,
-    rangeEnd: 29,
+    monthYearEnglish: 'September 2025',
+    spanStart: 16,
+    spanEnd: 29,
   },
   'event-2025-6': {
+    dateEnglish: '16–29 September 2025',
     yearNum: 2025,
     monthIndex: 8,
-    monthYearHindi: 'सितंबर २०२५',
-    highlightDays: [16, 29],
-    rangeStart: 16,
-    rangeEnd: 29,
+    monthYearEnglish: 'September 2025',
+    spanStart: 16,
+    spanEnd: 29,
   },
   'event-2025-5': {
+    dateEnglish: '26 June 2025',
     yearNum: 2025,
     monthIndex: 5,
-    monthYearHindi: 'जून २०२५',
-    highlightDays: [26],
+    monthYearEnglish: 'June 2025',
+    spanStart: 26,
+    spanEnd: 26,
   },
   'event-2025-4': {
+    dateEnglish: 'Year 2025',
     yearNum: 2025,
     monthIndex: 0,
-    monthYearHindi: 'वर्ष २०२५',
-    highlightDays: [],
+    monthYearEnglish: 'Year 2025',
   },
   'event-2025-3': {
+    dateEnglish: '11 June 2025',
     yearNum: 2025,
     monthIndex: 5,
-    monthYearHindi: 'जून २०२५',
-    highlightDays: [11],
+    monthYearEnglish: 'June 2025',
+    spanStart: 11,
+    spanEnd: 11,
   },
   'event-2025-2': {
+    dateEnglish: '4 April 2025',
     yearNum: 2025,
     monthIndex: 3,
-    monthYearHindi: 'अप्रैल २०२५',
-    highlightDays: [4],
+    monthYearEnglish: 'April 2025',
+    spanStart: 4,
+    spanEnd: 4,
   },
   'event-2025-1': {
+    dateEnglish: '10 January 2025',
     yearNum: 2025,
     monthIndex: 0,
-    monthYearHindi: 'जनवरी २०२५',
-    highlightDays: [10],
+    monthYearEnglish: 'January 2025',
+    spanStart: 10,
+    spanEnd: 10,
   },
   'event-2024-3': {
+    dateEnglish: '2–3 December 2024',
     yearNum: 2024,
     monthIndex: 11,
-    monthYearHindi: 'दिसंबर २०२४',
-    highlightDays: [2, 3],
+    monthYearEnglish: 'December 2024',
+    spanStart: 2,
+    spanEnd: 3,
   },
   'event-2024-2': {
+    dateEnglish: '17–27 September 2024',
     yearNum: 2024,
     monthIndex: 8,
-    monthYearHindi: 'सितंबर २०२४',
-    highlightDays: [17, 27],
-    rangeStart: 17,
-    rangeEnd: 27,
+    monthYearEnglish: 'September 2024',
+    spanStart: 17,
+    spanEnd: 27,
   },
   'event-2024-1': {
+    dateEnglish: '10 January 2024',
     yearNum: 2024,
     monthIndex: 0,
-    monthYearHindi: 'जनवरी २०२४',
-    highlightDays: [10],
+    monthYearEnglish: 'January 2024',
+    spanStart: 10,
+    spanEnd: 10,
   },
   'event-2023-2': {
+    dateEnglish: '14–29 September 2023',
     yearNum: 2023,
     monthIndex: 8,
-    monthYearHindi: 'सितंबर २०२३',
-    highlightDays: [14, 29],
-    rangeStart: 14,
-    rangeEnd: 29,
+    monthYearEnglish: 'September 2023',
+    spanStart: 14,
+    spanEnd: 29,
   },
   'event-2023-1': {
+    dateEnglish: '4 August 2023',
     yearNum: 2023,
     monthIndex: 7,
-    monthYearHindi: 'अगस्त २०२३',
-    highlightDays: [4],
+    monthYearEnglish: 'August 2023',
+    spanStart: 4,
+    spanEnd: 4,
   },
 };
 
-// Build chronological / newest-first rotation list matching yearlyActivities
 const CALENDAR_ENTRIES: CalendarEventEntry[] = yearlyActivities.flatMap((group) =>
   [...group.events].reverse().map((ev) => {
     const meta = EVENT_CALENDAR_META[ev.id] || {
+      dateEnglish: group.year,
       yearNum: Number(group.year),
       monthIndex: 0,
-      monthYearHindi: group.yearHindi,
-      highlightDays: [],
+      monthYearEnglish: group.year,
     };
     return {
       id: ev.id,
       title: ev.title,
-      dateLabel: ev.date,
       ...meta,
     };
   })
@@ -194,30 +203,27 @@ export const ActivitiesFlipCalendar: React.FC = () => {
 
   return (
     <div
-      className="w-72 sm:w-80 self-center lg:self-end select-none"
+      className="w-full max-w-[440px] self-center lg:self-end select-none"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
     >
       {/* Subtle Top Prompt */}
-      <div className="flex items-center justify-between text-[11px] font-mono text-stone-500 font-bold mb-2 px-1">
-        <span>गतिविधि पंचांग (क्लिक करें)</span>
-        <span>
-          {toDevanagari(index + 1, 2)} / {toDevanagari(CALENDAR_ENTRIES.length, 2)}
+      <div className="flex items-center justify-between text-[11px] font-latin-clean text-stone-500 font-bold mb-2 px-1">
+        <span className="font-matter-text">गतिविधि पंचांग (क्लिक करें)</span>
+        <span className="tabular-nums">
+          {String(index + 1).padStart(2, '0')} / {String(CALENDAR_ENTRIES.length).padStart(2, '0')}
         </span>
       </div>
 
       {/* Flip-Book Perspective Frame */}
-      <div
-        className="relative"
-        style={{ perspective: '1100px' }}
-      >
+      <div className="relative" style={{ perspective: '1100px' }}>
         {/* Stacked Paper Desk Calendar Base */}
         <div className="relative bg-white rounded-xl border border-stone-200/90 shadow-[0_20px_45px_-12px_rgba(28,25,23,0.28),0_4px_0_0_#e7e1d6,0_8px_0_0_#d8d0c3] overflow-hidden">
-          {/* Spiral Binding Rings Strip */}
+          {/* Spiral Binding Header */}
           <div className="bg-[#801818] px-4 py-2.5 flex items-center justify-between text-white relative">
             {/* Spiral Holes */}
-            <div className="absolute -top-1 inset-x-6 flex justify-between pointer-events-none">
-              {[0, 1, 2, 3, 4, 5].map((ring) => (
+            <div className="absolute -top-1 inset-x-8 flex justify-between pointer-events-none">
+              {[0, 1, 2, 3, 4, 5, 6].map((ring) => (
                 <span
                   key={ring}
                   className="w-2.5 h-3.5 rounded-b-full bg-stone-200 border border-stone-400/60 shadow-inner block"
@@ -226,20 +232,17 @@ export const ActivitiesFlipCalendar: React.FC = () => {
             </div>
 
             <div className="pt-1">
-              <span className="text-[10px] font-mono uppercase tracking-widest text-red-100/90 block">
-                आयोजन तिथि
-              </span>
-              <span className="font-heading-sub text-base sm:text-lg font-bold tracking-wide">
-                {entry.monthYearHindi}
+              <span className="font-latin-clean text-sm sm:text-base font-bold tracking-wide block">
+                {entry.monthYearEnglish}
               </span>
             </div>
 
             {/* Manual Flip Up/Down Controls */}
-            <div className="flex items-center gap-1 pt-1">
+            <div className="flex items-center gap-1 pt-1 shrink-0">
               <button
                 type="button"
                 onClick={handlePrev}
-                aria-label="पिछली गतिविधि"
+                aria-label="Previous Activity"
                 className="p-1 rounded hover:bg-white/15 transition-colors cursor-pointer"
               >
                 <ChevronUp className="w-4 h-4" />
@@ -247,7 +250,7 @@ export const ActivitiesFlipCalendar: React.FC = () => {
               <button
                 type="button"
                 onClick={handleNext}
-                aria-label="अगली गतिविधि"
+                aria-label="Next Activity"
                 className="p-1 rounded hover:bg-white/15 transition-colors cursor-pointer"
               >
                 <ChevronDown className="w-4 h-4" />
@@ -255,7 +258,7 @@ export const ActivitiesFlipCalendar: React.FC = () => {
             </div>
           </div>
 
-          {/* Flip-Book Animated Page Area (Bottom-to-Top Flip) */}
+          {/* Flip-Book Animated Page Area (Down-to-Top Flip) */}
           <div className="relative overflow-hidden bg-[#FFFDF9]" style={{ transformStyle: 'preserve-3d' }}>
             <AnimatePresence mode="wait" initial={false}>
               <motion.div
@@ -291,62 +294,66 @@ export const ActivitiesFlipCalendar: React.FC = () => {
                     handleOpenActivity();
                   }
                 }}
-                className="p-4 cursor-pointer group focus:outline-none"
-                title={`${entry.title} — विवरण देखने के लिए क्लिक करें`}
+                className="p-3.5 sm:p-4 cursor-pointer group focus:outline-none flex flex-col sm:flex-row items-stretch gap-3.5 sm:gap-4"
+                title={`${entry.title} (${entry.dateEnglish})`}
               >
-                {/* Weekday Header Row (Kept Consistent) */}
-                <div className="grid grid-cols-7 gap-1 text-center mb-1.5 pb-1.5 border-b border-stone-200/80">
-                  {WEEKDAYS_HI.map((d) => (
-                    <span
-                      key={d}
-                      className="text-[10px] font-matter-text font-bold text-stone-500"
-                    >
-                      {d}
-                    </span>
-                  ))}
-                </div>
-
-                {/* Calendar Grid: Non-event days left cleanly blank; ONLY event dates shown */}
-                <div className="grid grid-cols-7 gap-1 mb-3.5">
-                  {cells.map((day, i) => {
-                    const isActive = day !== null && entry.highlightDays.includes(day);
-                    const isInRange =
-                      day !== null &&
-                      entry.rangeStart !== undefined &&
-                      entry.rangeEnd !== undefined &&
-                      day >= entry.rangeStart &&
-                      day <= entry.rangeEnd;
-
-                    return (
-                      <div
-                        key={i}
-                        className={`h-6 rounded flex items-center justify-center text-[11px] font-matter-text transition-colors ${
-                          day === null
-                            ? 'bg-transparent'
-                            : isActive
-                            ? 'bg-[#801818] text-white font-bold shadow-xs group-hover:bg-[#641111]'
-                            : isInRange
-                            ? 'bg-[#801818]/12 text-transparent'
-                            : 'bg-stone-100/75 text-transparent'
-                        }`}
+                {/* Left Side: Blank-Day Calendar Grid with Full Date Span Highlighted in English */}
+                <div className="w-full sm:w-[216px] shrink-0">
+                  {/* Weekday Header Row */}
+                  <div className="grid grid-cols-7 gap-1 text-center mb-1 pb-1 border-b border-stone-200/80">
+                    {WEEKDAYS_HI.map((d) => (
+                      <span
+                        key={d}
+                        className="text-[9.5px] font-matter-text font-bold text-stone-500"
                       >
-                        {isActive && day !== null ? toDevanagari(day) : ''}
-                      </div>
-                    );
-                  })}
+                        {d}
+                      </span>
+                    ))}
+                  </div>
+
+                  {/* Day Grid: All non-event days blank; ALL dates inside span highlighted */}
+                  <div className="grid grid-cols-7 gap-1">
+                    {cells.map((day, i) => {
+                      const isHighlighted =
+                        day !== null &&
+                        entry.spanStart !== undefined &&
+                        entry.spanEnd !== undefined &&
+                        day >= entry.spanStart &&
+                        day <= entry.spanEnd;
+
+                      return (
+                        <div
+                          key={i}
+                          className={`h-6 rounded flex items-center justify-center text-[11px] font-latin-clean tabular-nums transition-colors ${
+                            day === null
+                              ? 'bg-transparent'
+                              : isHighlighted
+                              ? 'bg-[#801818] text-white font-bold shadow-xs group-hover:bg-[#641111]'
+                              : 'bg-stone-100/75 text-transparent'
+                          }`}
+                        >
+                          {isHighlighted && day !== null ? day : ''}
+                        </div>
+                      );
+                    })}
+                  </div>
                 </div>
 
-                {/* Clickable Activity Date & Name */}
-                <div className="pt-2.5 border-t border-stone-200/90 flex items-start justify-between gap-2">
-                  <div className="min-w-0">
-                    <span className="text-[11px] font-matter-text font-bold text-[#801818] block">
-                      {entry.dateLabel}
+                {/* Right Side (Beside Calendar): English Date + Event Name */}
+                <div className="flex-1 sm:border-l border-t sm:border-t-0 border-stone-200/80 pt-2.5 sm:pt-0 sm:pl-3.5 flex flex-col justify-between min-w-0">
+                  <div>
+                    <span className="font-latin-clean text-[11px] font-bold text-[#801818] block">
+                      {entry.dateEnglish}
                     </span>
-                    <p className="font-heading-sub text-sm sm:text-[15px] font-bold text-stone-900 group-hover:text-[#801818] transition-colors leading-snug line-clamp-2 mt-0.5">
+                    <p className="font-heading-sub text-sm sm:text-[15px] font-bold text-stone-900 group-hover:text-[#801818] transition-colors leading-snug mt-1">
                       {entry.title}
                     </p>
                   </div>
-                  <ArrowUpRight className="w-4 h-4 text-stone-400 group-hover:text-[#801818] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all shrink-0 mt-1" />
+
+                  <div className="mt-2.5 flex items-center gap-1 text-[11px] font-matter-text font-semibold text-stone-500 group-hover:text-[#801818] transition-colors">
+                    <span>विवरण देखें</span>
+                    <ArrowUpRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+                  </div>
                 </div>
               </motion.div>
             </AnimatePresence>
