@@ -203,12 +203,12 @@ export const ActivitiesFlipCalendar: React.FC = () => {
 
   return (
     <div
-      className="w-full max-w-[440px] self-center lg:self-end select-none"
+      className="w-full max-w-[360px] self-center lg:self-end select-none"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
     >
       {/* Subtle Top Prompt */}
-      <div className="flex items-center justify-between text-[11px] font-latin-clean text-stone-500 font-bold mb-2 px-1">
+      <div className="flex items-center justify-between text-[10px] font-latin-clean text-stone-500 font-bold mb-1.5 px-1">
         <span className="font-matter-text">गतिविधि पंचांग (क्लिक करें)</span>
         <span className="tabular-nums">
           {String(index + 1).padStart(2, '0')} / {String(CALENDAR_ENTRIES.length).padStart(2, '0')}
@@ -218,42 +218,42 @@ export const ActivitiesFlipCalendar: React.FC = () => {
       {/* Flip-Book Perspective Frame */}
       <div className="relative" style={{ perspective: '1100px' }}>
         {/* Stacked Paper Desk Calendar Base */}
-        <div className="relative bg-white rounded-xl border border-stone-200/90 shadow-[0_20px_45px_-12px_rgba(28,25,23,0.28),0_4px_0_0_#e7e1d6,0_8px_0_0_#d8d0c3] overflow-hidden">
+        <div className="relative bg-white rounded-xl border border-stone-200/90 shadow-[0_16px_36px_-10px_rgba(28,25,23,0.26),0_3px_0_0_#e7e1d6,0_6px_0_0_#d8d0c3] overflow-hidden">
           {/* Spiral Binding Header */}
-          <div className="bg-[#801818] px-4 py-2.5 flex items-center justify-between text-white relative">
+          <div className="bg-[#801818] px-3 py-1.5 flex items-center justify-between text-white relative">
             {/* Spiral Holes */}
-            <div className="absolute -top-1 inset-x-8 flex justify-between pointer-events-none">
-              {[0, 1, 2, 3, 4, 5, 6].map((ring) => (
+            <div className="absolute -top-0.5 inset-x-7 flex justify-between pointer-events-none">
+              {[0, 1, 2, 3, 4, 5].map((ring) => (
                 <span
                   key={ring}
-                  className="w-2.5 h-3.5 rounded-b-full bg-stone-200 border border-stone-400/60 shadow-inner block"
+                  className="w-2 h-2.5 rounded-b-full bg-stone-200 border border-stone-400/60 shadow-inner block"
                 />
               ))}
             </div>
 
             <div className="pt-1">
-              <span className="font-latin-clean text-sm sm:text-base font-bold tracking-wide block">
+              <span className="font-latin-clean text-xs sm:text-sm font-bold tracking-wide block">
                 {entry.monthYearEnglish}
               </span>
             </div>
 
             {/* Manual Flip Up/Down Controls */}
-            <div className="flex items-center gap-1 pt-1 shrink-0">
+            <div className="flex items-center gap-0.5 pt-0.5 shrink-0">
               <button
                 type="button"
                 onClick={handlePrev}
                 aria-label="Previous Activity"
-                className="p-1 rounded hover:bg-white/15 transition-colors cursor-pointer"
+                className="p-0.5 rounded hover:bg-white/15 transition-colors cursor-pointer"
               >
-                <ChevronUp className="w-4 h-4" />
+                <ChevronUp className="w-3.5 h-3.5" />
               </button>
               <button
                 type="button"
                 onClick={handleNext}
                 aria-label="Next Activity"
-                className="p-1 rounded hover:bg-white/15 transition-colors cursor-pointer"
+                className="p-0.5 rounded hover:bg-white/15 transition-colors cursor-pointer"
               >
-                <ChevronDown className="w-4 h-4" />
+                <ChevronDown className="w-3.5 h-3.5" />
               </button>
             </div>
           </div>
@@ -294,17 +294,17 @@ export const ActivitiesFlipCalendar: React.FC = () => {
                     handleOpenActivity();
                   }
                 }}
-                className="p-3.5 sm:p-4 cursor-pointer group focus:outline-none flex flex-col sm:flex-row items-stretch gap-3.5 sm:gap-4"
+                className="p-2.5 sm:p-3 cursor-pointer group focus:outline-none flex flex-col sm:flex-row items-stretch gap-2.5 sm:gap-3"
                 title={`${entry.title} (${entry.dateEnglish})`}
               >
                 {/* Left Side: Blank-Day Calendar Grid with Full Date Span Highlighted in English */}
-                <div className="w-full sm:w-[216px] shrink-0">
+                <div className="w-full sm:w-[172px] shrink-0">
                   {/* Weekday Header Row */}
-                  <div className="grid grid-cols-7 gap-1 text-center mb-1 pb-1 border-b border-stone-200/80">
+                  <div className="grid grid-cols-7 gap-0.5 text-center mb-1 pb-1 border-b border-stone-200/80">
                     {WEEKDAYS_HI.map((d) => (
                       <span
                         key={d}
-                        className="text-[9.5px] font-matter-text font-bold text-stone-500"
+                        className="text-[8.5px] font-matter-text font-bold text-stone-500"
                       >
                         {d}
                       </span>
@@ -312,7 +312,7 @@ export const ActivitiesFlipCalendar: React.FC = () => {
                   </div>
 
                   {/* Day Grid: All non-event days blank; ALL dates inside span highlighted */}
-                  <div className="grid grid-cols-7 gap-1">
+                  <div className="grid grid-cols-7 gap-0.5">
                     {cells.map((day, i) => {
                       const isHighlighted =
                         day !== null &&
@@ -324,7 +324,7 @@ export const ActivitiesFlipCalendar: React.FC = () => {
                       return (
                         <div
                           key={i}
-                          className={`h-6 rounded flex items-center justify-center text-[11px] font-latin-clean tabular-nums transition-colors ${
+                          className={`h-5 rounded-[3px] flex items-center justify-center text-[10px] font-latin-clean tabular-nums transition-colors ${
                             day === null
                               ? 'bg-transparent'
                               : isHighlighted
@@ -340,19 +340,19 @@ export const ActivitiesFlipCalendar: React.FC = () => {
                 </div>
 
                 {/* Right Side (Beside Calendar): English Date + Event Name */}
-                <div className="flex-1 sm:border-l border-t sm:border-t-0 border-stone-200/80 pt-2.5 sm:pt-0 sm:pl-3.5 flex flex-col justify-between min-w-0">
+                <div className="flex-1 sm:border-l border-t sm:border-t-0 border-stone-200/80 pt-2 sm:pt-0 sm:pl-2.5 flex flex-col justify-between min-w-0">
                   <div>
-                    <span className="font-latin-clean text-[11px] font-bold text-[#801818] block">
+                    <span className="font-latin-clean text-[10px] font-bold text-[#801818] block">
                       {entry.dateEnglish}
                     </span>
-                    <p className="font-heading-sub text-sm sm:text-[15px] font-bold text-stone-900 group-hover:text-[#801818] transition-colors leading-snug mt-1">
+                    <p className="font-heading-sub text-xs sm:text-[13px] font-bold text-stone-900 group-hover:text-[#801818] transition-colors leading-snug mt-0.5">
                       {entry.title}
                     </p>
                   </div>
 
-                  <div className="mt-2.5 flex items-center gap-1 text-[11px] font-matter-text font-semibold text-stone-500 group-hover:text-[#801818] transition-colors">
+                  <div className="mt-2 flex items-center gap-1 text-[10px] font-matter-text font-semibold text-stone-500 group-hover:text-[#801818] transition-colors">
                     <span>विवरण देखें</span>
-                    <ArrowUpRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+                    <ArrowUpRight className="w-3 h-3 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
                   </div>
                 </div>
               </motion.div>
