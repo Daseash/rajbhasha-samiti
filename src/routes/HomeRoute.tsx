@@ -2,6 +2,7 @@ import React, { useRef, useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { instituteInfo, samitiAboutInfo } from '../data/content';
 import { TextReveal } from '../components/TextReveal';
+import { ActivitiesFlipCalendar } from '../components/ActivitiesFlipCalendar';
 
 interface HomeSlide {
   src: string;
@@ -139,7 +140,6 @@ const DraggableStickyNote: React.FC<StickyNoteProps> = ({
 
 export const HomeRoute: React.FC = () => {
   const showcaseSectionRef = useRef<HTMLElement>(null);
-  const aboutSectionRef = useRef<HTMLElement>(null);
   const [activeSlide, setActiveSlide] = useState(0);
 
   // Preload all slideshow images so slow crossfade never flashes blank
@@ -325,7 +325,7 @@ export const HomeRoute: React.FC = () => {
       <hr className="editorial-divider my-16 sm:my-24" />
 
       {/* 2. About Section */}
-      <section ref={aboutSectionRef} id="about" className="scroll-mt-24 pb-20 sm:pb-28 text-left relative">
+      <section id="about" className="scroll-mt-24 pb-20 sm:pb-28 text-left relative">
         {/* Section Header */}
         <div className="mb-8 sm:mb-10">
           <span className="text-xs sm:text-sm uppercase tracking-widest text-[#801818] font-bold block mb-1.5">
@@ -389,19 +389,9 @@ export const HomeRoute: React.FC = () => {
             </div>
           </div>
 
-          {/* Photo & Movable Sticky Note */}
+          {/* Photo & Rotating Flip-Book Activities Calendar */}
           <div id="campus" className="scroll-mt-24 lg:col-span-5 flex flex-col items-center lg:items-end gap-3 pt-2">
-            <DraggableStickyNote
-              kicker="संस्थान परिचय"
-              badge="वर्ष 2009"
-              lines={[
-                'स्थापना: वर्ष 2009 (भारत सरकार)।',
-                'शिक्षण, अनुसंधान व नवाचार 3 स्तंभ।',
-                'अत्याधुनिक लैब व बहुविषयक शोध।',
-              ]}
-              footer="राष्ट्रहित व सामाजिक योगदान"
-              constraintsRef={aboutSectionRef}
-            />
+            <ActivitiesFlipCalendar />
 
             {/* Photo */}
             <figure className="m-0 p-0 w-full mt-4">
