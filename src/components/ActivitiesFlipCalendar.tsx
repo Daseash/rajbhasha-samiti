@@ -237,7 +237,7 @@ export const ActivitiesFlipCalendar: React.FC = () => {
     if (paused) return;
     const timer = setInterval(() => {
       setIndex((prev) => (prev + 1) % EVENT_MONTH_SHEETS.length);
-    }, 4200);
+    }, 5000);
     return () => clearInterval(timer);
   }, [paused]);
 
@@ -337,32 +337,58 @@ export const ActivitiesFlipCalendar: React.FC = () => {
             </div>
           </div>
 
-          {/* Flip-Book Animated Page Area (Down-to-Top Flip) */}
+          {/* Flip-Book Animated Page Area (Slow Bottom-Right Corner Fold) */}
           <div className="relative overflow-hidden bg-[#FFFDF9]" style={{ transformStyle: 'preserve-3d' }}>
+            {/* Subtle bottom-right page curl crease hint */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute bottom-0 right-0 z-10 w-5 h-5"
+              style={{
+                background:
+                  'linear-gradient(135deg, transparent 50%, rgba(214, 206, 193, 0.45) 50%, rgba(250, 247, 240, 0.9) 100%)',
+              }}
+            />
             <AnimatePresence mode="wait" initial={false}>
               <motion.div
                 key={entry.key}
+                style={{
+                  transformOrigin: '100% 100%',
+                  transformStyle: 'preserve-3d',
+                }}
                 initial={{
-                  rotateX: -32,
-                  y: 22,
+                  rotateX: -22,
+                  rotateY: 26,
+                  rotateZ: 3.5,
+                  x: 24,
+                  y: 26,
+                  scale: 0.92,
                   opacity: 0,
-                  transformOrigin: 'top center',
                 }}
                 animate={{
                   rotateX: 0,
+                  rotateY: 0,
+                  rotateZ: 0,
+                  x: 0,
                   y: 0,
+                  scale: 1,
                   opacity: 1,
-                  transformOrigin: 'top center',
+                  transition: {
+                    duration: 0.9,
+                    ease: [0.22, 1, 0.36, 1],
+                  },
                 }}
                 exit={{
-                  rotateX: 88,
-                  y: -14,
+                  rotateX: 28,
+                  rotateY: -28,
+                  rotateZ: -4,
+                  x: 22,
+                  y: 24,
+                  scale: 0.92,
                   opacity: 0,
-                  transformOrigin: 'top center',
-                }}
-                transition={{
-                  duration: 0.65,
-                  ease: [0.22, 1, 0.36, 1],
+                  transition: {
+                    duration: 0.65,
+                    ease: [0.4, 0, 0.2, 1],
+                  },
                 }}
                 className="p-2.5 sm:p-3 flex flex-col sm:flex-row items-stretch gap-2.5 sm:gap-3"
               >
