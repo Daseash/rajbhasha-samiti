@@ -190,12 +190,10 @@ export const Navbar: React.FC = () => {
           ],
         },
         {
-          title: 'प्रमुख कार्यक्रम एवं झलकियाँ',
+          title: 'आगामी कार्यक्रम',
           items: [
-            { label: 'हिंदी माह–2026', path: '/activities#event-2026-2' },
-            { label: 'तकनीकी हिंदी संगोष्ठी – 2025', path: '/activities#event-2026-1' },
-            { label: 'हिंदी पखवाड़ा–2025', path: '/activities#event-2025-6' },
-            { label: 'राजभाषा विभाग स्वर्ण जयंती समारोह', path: '/activities#event-2025-5' },
+            { label: 'आगामी कार्यक्रमों की सूचना शीघ्र जारी की जाएगी', path: '/activities' },
+            { label: 'आयोजन संबंधी पूछताछ एवं सुझाव', path: '/contact' },
           ],
         },
         {
