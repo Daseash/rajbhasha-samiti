@@ -29,3 +29,6 @@ preview/
 
 # Local raw source documents & scratch extraction files
 context/
+
+.vercel
+.env*

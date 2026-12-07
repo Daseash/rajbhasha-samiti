@@ -193,11 +193,11 @@ export const HomeRoute: React.FC = () => {
         aria-label="राजभाषा समिति परिचय एवं झलकियाँ"
         className="scroll-mt-24 py-8 sm:py-12 text-left relative"
       >
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-9 items-start">
           {/* Left Column: Compact Heading, Reduced Matter Font Size & Left-Aligned Sticky Note */}
-          <div className="lg:col-span-5 space-y-4 text-left">
-            <div className="mb-3">
-              <span className="text-xs sm:text-sm uppercase tracking-widest text-[#801818] font-bold block mb-1.5">
+          <div className="lg:col-span-4 space-y-2.5 text-left">
+            <div className="mb-1.5">
+              <span className="text-xs uppercase tracking-widest text-[#801818] font-bold block mb-1">
                 {samitiAboutInfo.kicker}
               </span>
               <TextReveal
@@ -205,11 +205,11 @@ export const HomeRoute: React.FC = () => {
                 as="h2"
                 staggerDelay={0.07}
                 duration={0.75}
-                className="font-heading-main text-3xl sm:text-4xl lg:text-5xl font-bold text-[#1c1917] block"
+                className="font-heading-main text-3xl sm:text-4xl font-bold text-[#1c1917] block"
               />
             </div>
 
-            <div className="space-y-3.5 font-matter-text text-stone-900 text-[15.5px] sm:text-[17px] lg:text-[18px] leading-[1.72] text-left">
+            <div className="space-y-2.5 font-matter-text text-stone-900 text-[14.5px] sm:text-[15.5px] leading-[1.65] text-left">
               <p>
                 भारतीय प्रौद्योगिकी संस्थान इंदौर में <strong className="text-[#801818] font-bold">राजभाषा हिंदी के प्रभावी कार्यान्वयन</strong>, प्रचार-प्रसार एवं कार्यालयीन कार्यों में हिंदी के अधिकाधिक प्रयोग को प्रोत्साहित करने के उद्देश्य से राजभाषा समिति का गठन किया गया है। समिति भारत सरकार की राजभाषा नीति एवं संबंधित दिशा-निर्देशों के अनुपालन को सुनिश्चित करने के साथ-साथ संस्थान में हिंदी के प्रयोग को बढ़ावा देने हेतु विभिन्न गतिविधियों का आयोजन करती है।
               </p>
@@ -240,9 +240,9 @@ export const HomeRoute: React.FC = () => {
             />
           </div>
 
-          {/* Right Column: Enlarged Photo Showcase with Layered Shadows */}
-          <div className="lg:col-span-7 w-full lg:sticky lg:top-24 pt-1">
-            <div className="relative w-full aspect-[4/3] rounded-2xl overflow-hidden bg-stone-950 select-none shadow-[0_24px_55px_-12px_rgba(28,25,23,0.42),0_10px_24px_-8px_rgba(128,24,24,0.18)] ring-1 ring-stone-900/10">
+          {/* Right Column: Extra-Large Photo Showcase with Layered Shadows */}
+          <div className="lg:col-span-8 w-full lg:sticky lg:top-24 pt-1">
+            <div className="relative w-full aspect-[4/3] lg:aspect-auto lg:h-[600px] xl:h-[640px] rounded-2xl overflow-hidden bg-stone-950 select-none shadow-[0_24px_55px_-12px_rgba(28,25,23,0.42),0_10px_24px_-8px_rgba(128,24,24,0.18)] ring-1 ring-stone-900/10">
               <AnimatePresence mode="sync">
                 <motion.div
                   key={currentSlide.src}
@@ -324,11 +324,11 @@ export const HomeRoute: React.FC = () => {
       {/* Editorial horizontal divider line */}
       <hr className="editorial-divider my-16 sm:my-24" />
 
-      {/* 2. About Section (Enlarged & Prominent) */}
-      <section ref={aboutSectionRef} id="about" className="scroll-mt-24 pb-24 sm:pb-36 text-left relative">
+      {/* 2. About Section */}
+      <section ref={aboutSectionRef} id="about" className="scroll-mt-24 pb-20 sm:pb-28 text-left relative">
         {/* Section Header */}
-        <div className="mb-12">
-          <span className="text-base sm:text-lg uppercase tracking-widest text-[#801818] font-bold block mb-2">
+        <div className="mb-8 sm:mb-10">
+          <span className="text-xs sm:text-sm uppercase tracking-widest text-[#801818] font-bold block mb-1.5">
             संस्थान परिचय
           </span>
           <TextReveal
@@ -336,53 +336,53 @@ export const HomeRoute: React.FC = () => {
             as="h2"
             staggerDelay={0.07}
             duration={0.75}
-            className="font-heading-main text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-bold text-[#1c1917] block"
+            className="font-heading-main text-4xl sm:text-5xl lg:text-6xl font-bold text-[#1c1917] block"
           />
           <TextReveal
             text={instituteInfo.subtitle}
             as="p"
             staggerDelay={0.05}
             duration={0.75}
-            className="font-heading-sub text-3xl sm:text-4xl md:text-5xl text-stone-700 mt-4 font-semibold block"
+            className="font-heading-sub text-xl sm:text-2xl lg:text-3xl text-stone-700 mt-3 font-semibold block"
           />
         </div>
 
         {/* Editorial Content Layout: Matter and Campus Image */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
           
           {/* Exact Text with Key Highlights in IIT Red */}
-          <div className="lg:col-span-7 space-y-8 text-left">
-            <p id="establishment" className="scroll-mt-24 font-matter-text text-stone-900 text-2xl sm:text-3xl md:text-[28px] lg:text-[31px] leading-[1.85] text-left">
+          <div className="lg:col-span-7 space-y-6 text-left">
+            <p id="establishment" className="scroll-mt-24 font-matter-text text-stone-900 text-base sm:text-lg lg:text-[18.5px] leading-[1.78] text-left">
               भारतीय प्रौद्योगिकी संस्थान इंदौर की स्थापना <strong className="text-[#801818] font-bold">वर्ष 2009</strong> में भारत सरकार द्वारा प्रौद्योगिकी, अनुसंधान और नवाचार को प्रोत्साहित करने के उद्देश्य से की गई थी। संस्थान का उद्देश्य वैज्ञानिक एवं तकनीकी शिक्षा में <strong className="text-[#801818] font-bold">उत्कृष्टता प्राप्त करना</strong> और भारत के सामाजिक एवं आर्थिक विकास में योगदान देना है। <strong className="text-[#801818] font-bold">शिक्षण, अनुसंधान और नवाचार</strong> भा.प्रौ.सं. इंदौर के <strong className="text-[#801818] font-bold">तीन प्रमुख स्तंभ</strong> हैं, जो इसे एक अग्रणी प्रौद्योगिकी संस्थान के रूप में स्थापित करते हैं।
             </p>
 
-            <p id="vision" className="scroll-mt-24 font-matter-text text-stone-900 text-2xl sm:text-3xl md:text-[28px] lg:text-[31px] leading-[1.85] text-left">
+            <p id="vision" className="scroll-mt-24 font-matter-text text-stone-900 text-base sm:text-lg lg:text-[18.5px] leading-[1.78] text-left">
               संस्थान <strong className="text-[#801818] font-bold">बहुविषयक अनुसंधान और शिक्षा</strong> पर विशेष बल देता है। यहाँ <strong className="text-[#801818] font-bold">अत्याधुनिक प्रयोगशालाएँ</strong>, अनुसंधान केंद्र और नवीनतम तकनीकों से सुसज्जित शैक्षणिक पाठ्यक्रम उपलब्ध है। भा.प्रौ.सं. इंदौर में शैक्षणिक कार्यक्रम विभिन्न विभागों व स्कूलों के माध्यम से संचालित किए जाते हैं, जबकि अनुसंधान कार्य विभिन्न केंद्रों और प्रयोगशालाओं के माध्यम से किया जाता है।
             </p>
 
             {/* Key Academic Pillars */}
-            <div id="pillars" className="scroll-mt-24 pt-8 grid grid-cols-3 gap-6 sm:gap-8 border-t-2 border-[#E2DBD0]">
+            <div id="pillars" className="scroll-mt-24 pt-6 grid grid-cols-3 gap-4 sm:gap-6 border-t-2 border-[#E2DBD0]">
               <div>
-                <div className="font-heading-sub text-4xl sm:text-5xl md:text-6xl font-bold text-[#801818]">
+                <div className="font-heading-sub text-2xl sm:text-3xl lg:text-4xl font-bold text-[#801818]">
                   शिक्षण
                 </div>
-                <div className="font-matter-text text-lg sm:text-xl md:text-2xl text-stone-700 mt-2.5 font-medium leading-snug">
+                <div className="font-matter-text text-sm sm:text-base lg:text-lg text-stone-700 mt-1.5 font-medium leading-snug">
                   विश्वस्तरीय पाठ्यक्रम एवं नवाचार
                 </div>
               </div>
               <div>
-                <div className="font-heading-sub text-4xl sm:text-5xl md:text-6xl font-bold text-[#801818]">
+                <div className="font-heading-sub text-2xl sm:text-3xl lg:text-4xl font-bold text-[#801818]">
                   अनुसंधान
                 </div>
-                <div className="font-matter-text text-lg sm:text-xl md:text-2xl text-stone-700 mt-2.5 font-medium leading-snug">
+                <div className="font-matter-text text-sm sm:text-base lg:text-lg text-stone-700 mt-1.5 font-medium leading-snug">
                   बहुविषयक एवं अत्याधुनिक लैब
                 </div>
               </div>
               <div>
-                <div className="font-heading-sub text-4xl sm:text-5xl md:text-6xl font-bold text-[#801818]">
+                <div className="font-heading-sub text-2xl sm:text-3xl lg:text-4xl font-bold text-[#801818]">
                   नवाचार
                 </div>
-                <div className="font-matter-text text-lg sm:text-xl md:text-2xl text-stone-700 mt-2.5 font-medium leading-snug">
+                <div className="font-matter-text text-sm sm:text-base lg:text-lg text-stone-700 mt-1.5 font-medium leading-snug">
                   राष्ट्रहित व सामाजिक योगदान
                 </div>
               </div>
